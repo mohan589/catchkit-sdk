@@ -1,0 +1,93 @@
+{
+  "name": "@catchkit/sdk",
+  "version": "1.0.1",
+  "description": "CatchKit Embed SDK — embed forms and email builders inside your product",
+  "license": "MIT",
+  "author": "CatchKit",
+  "homepage": "https://catchkit.online",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohan589/catchkit-sdk.git"
+  },
+  "keywords": [
+    "catchkit",
+    "hookcatch",
+    "sdk",
+    "embed",
+    "form",
+    "form-embed",
+    "form-builder",
+    "email-builder",
+    "email-template",
+    "template-builder",
+    "iframe",
+    "white-label",
+    "react",
+    "nextjs",
+    "webhook"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./form": {
+      "import": "./dist/form.js",
+      "require": "./dist/form.cjs",
+      "types": "./dist/form.d.ts"
+    },
+    "./react": {
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs",
+      "types": "./dist/react.d.ts"
+    },
+    "./react-form": {
+      "import": "./dist/form-react.js",
+      "require": "./dist/form-react.cjs",
+      "types": "./dist/form-react.d.ts"
+    },
+    "./form-builder": {
+      "import": "./dist/form-builder.js",
+      "require": "./dist/form-builder.cjs",
+      "types": "./dist/form-builder.d.ts"
+    },
+    "./react-form-builder": {
+      "import": "./dist/form-builder-react.js",
+      "require": "./dist/form-builder-react.cjs",
+      "types": "./dist/form-builder-react.d.ts"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build",
+    "setup:dev": "node -e \"const{mkdirSync,symlinkSync,existsSync}=require('fs');const root='../../hookcatch_ui/node_modules';mkdirSync('node_modules/@types',{recursive:true});if(!existsSync('node_modules/@types/react'))symlinkSync(root+'/@types/react','node_modules/@types/react');if(!existsSync('node_modules/react'))symlinkSync(root+'/react','node_modules/react');console.log('Dev symlinks ready');\""
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "react": "^18.2.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0"
+  }
+}
